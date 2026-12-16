@@ -1,0 +1,37 @@
+/* ===== Karjääriotsija 2.0 ===== */
+h1 .ver{font-size:.55em;vertical-align:.35em;padding:2px 7px;border-radius:6px;background:var(--accent);color:var(--accent-ink);letter-spacing:.04em}
+.s2box{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:0 0 14px;background:var(--bg)}
+.s2box summary{cursor:pointer;font-size:.85rem;font-weight:600;color:var(--muted);padding:4px 0}
+.s2box .s2f{margin:8px 0 6px;gap:10px}.s2box input[type=text]{background:var(--panel)}
+.v2rows{display:grid;gap:6px;font-size:.88rem;border-left:3px solid var(--line);padding:2px 0 2px 10px}
+.v2row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:baseline}
+.v2k{font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.co2c{color:var(--muted);font-weight:500}
+.v2det{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.v2det>summary{cursor:pointer;font:700 1.02rem var(--f-display);letter-spacing:.02em;padding:2px 0}
+.schart{width:100%;max-width:560px;height:auto;display:block;margin:6px 0}
+.schart .sgrid{stroke:var(--line);stroke-width:1}.schart .stick{fill:var(--muted);font:10px var(--f-body)}
+.slegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted)}
+.slegend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}
+.srange{margin-top:10px;max-width:560px}.srange input[type=range]{width:100%;accent-color:var(--accent)}
+.pill.rec{color:#2f8f4e;border-color:#2f8f4e}
+tr.rec{cursor:pointer}
+.tag2.split{color:var(--accent)}
+.pmleg{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.78rem;color:var(--muted);padding:6px 18px 0}
+.pmbar{display:inline-flex;align-items:center;gap:6px}.pmbar i{display:inline-block;width:120px;height:9px;border-radius:2px;background:linear-gradient(90deg,#fff7bc,#fed976,#fdae49,#f06e30,#cc381e,#801410)}
+.pmv b{color:var(--ink)}
+.pmimg{image-rendering:auto}
+.mtools .ghostbtn:disabled{opacity:.45;cursor:not-allowed}
+#kvbar{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+#kvbar b{color:var(--ink)}#kvList{flex-basis:100%;display:grid;gap:8px}#kvList table{width:100%;border-collapse:collapse}#kvList td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+#kvList select{max-width:100%}
+.v2save{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.v2save select{width:auto;max-width:100%;padding:7px 9px;font-size:.85rem}
+.v2save .fileb{display:inline-flex;align-items:center;cursor:pointer}.v2save .fileb input{display:none}
+#v2Link{font-size:.78rem}
+#pReqBox{margin-top:12px}
+.reqh{display:grid;gap:12px}
+.reqc{border:1px solid var(--line);border-radius:9px;padding:12px;display:grid;gap:8px;background:var(--bg)}
+.reqhd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.reqc textarea{font:.8rem/1.4 var(--f-mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px;width:100%;resize:vertical}
+.reqc a.ghostbtn{text-decoration:none;display:inline-flex;align-items:center;font:600 .82rem var(--f-body);color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:7px}
