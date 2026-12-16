@@ -44,8 +44,6 @@ def leht(mall, css_tag, scripts, local, gkey, mnote, artifact=False):
     s = mall.replace("<!--CSS-->", css_tag).replace("<!--SCRIPTS-->", scripts).replace("<!--MNOTE-->", mnote)
     s = s.replace("<!--LOCAL-->\n", "<script>window.LOCAL=true</script>\n" if local else "")
     s = s.replace("<!--GKEY-->\n", gkey)
-    if artifact:  # Claude'i leht lisab ise <!doctype>, <head> ja viewport'i
-        s = s[s.index("<title>"):]
     return s
 
 
