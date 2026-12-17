@@ -225,8 +225,8 @@ function render(){
   ${r.best.n?`<div class="src">Märkus: ${esc(r.best.n)}</div>`:""}
   <div class="src">Allikas: <a href="${esc(r.best.s.split(" ")[0])}" target="_blank" rel="noopener">${esc(r.best.s)}</a></div>
   <div class="actions"><a class="btn" href="${dir}" target="_blank" rel="noopener">Teekond Google Mapsis</a><button class="btn ghost" type="button" id="cp">Kopeeri koordinaadid</button></div></div>
-  <div class="tbl"><table><thead><tr><th></th><th>Karjäär</th><th class="km">tee km</th><th class="km">€/t</th><th class="km">Kokku €/t</th><th class="km" title="Veo heide kg CO₂e tonni kohta">CO₂ kg/t</th></tr></thead><tbody>
-  ${res.map((x,i)=>`<tr data-i="${i}" class="${i===sel?"sel":""}"><td class="n">${i+1}</td><td>${esc(x.q.nimi)}<br><span class="tag2">${esc(x.best.t)}</span> ${badges(x.best)}</td><td class="km">${x.g||x.rt.net?fmtKm(x.road):"~"+fmtKm(x.road)}${x.rt.fer.length?`<br><span class="tag2 fer">praam</span>`:""}</td><td class="pr">${x.price==null?"päringul":eur(x.price)+oldMark(x.best)}</td><td class="km">${x.total==null?"vedu "+eur(x.haul):eur(x.total)}</td><td class="km co2c">${window.zCo2?n1(zCo2(x)):""}</td></tr>`).join("")}
+  <div class="tbl"><table><thead><tr><th></th><th>Karjäär</th><th class="km">tee km</th><th class="km">€/t</th><th class="km">Kokku €/t</th>${window.zCo2?`<th class="km" title="Veo heide kg CO₂e tonni kohta">CO₂ kg/t</th>`:""}</tr></thead><tbody>
+  ${res.map((x,i)=>`<tr data-i="${i}" class="${i===sel?"sel":""}"><td class="n">${i+1}</td><td>${esc(x.q.nimi)}<br><span class="tag2">${esc(x.best.t)}</span> ${badges(x.best)}</td><td class="km">${x.g||x.rt.net?fmtKm(x.road):"~"+fmtKm(x.road)}${x.rt.fer.length?`<br><span class="tag2 fer">praam</span>`:""}</td><td class="pr">${x.price==null?"päringul":eur(x.price)+oldMark(x.best)}</td><td class="km">${x.total==null?"vedu "+eur(x.haul):eur(x.total)}</td>${window.zCo2?`<td class="km co2c">${n1(zCo2(x))}</td>`:""}</tr>`).join("")}
   </tbody></table></div>`+(window.v2After?v2After():"");
  } else if($("grp").value.startsWith("g")) h+=`<p class="empty">Selle toote ja fraktsiooniga hinnaga karjääri ei leitud. Vali „Kõik fraktsioonid" või lülita sisse „Näita ka hinnata karjääre".</p>`;
  if(noPrice.length){
@@ -615,7 +615,7 @@ function pjRender(){
   <div class="hint">${big(tt)} t, umbes ${big(tr)} veokoormat (${n2(load)} t), ilma KM-ta. Teekond: ${NETD?"mööda teid (OpenStreetMapi teedevõrk)":"hinnanguline (teedevõrk laadib…)"}${fer?", saartele koos praamipiletiga":""}.</div>
   ${ok.some(r=>stale(r.pick.best)===2)?`<div class="hint stalew">⚠ ${ok.filter(r=>stale(r.pick.best)===2).length} kihi hind pärineb üle ${STALE_M} kuu vanast hinnakirjast (tabelis märgitud ⚠). Küsi müüjalt kehtiv hind.</div>`:""}
   ${warn.length||miss.length?`<div class="pwarn">${warn.map(w=>`<div>${w}</div>`).join("")}${miss.map(r=>`<div>${esc(r.s.nimi)}, ${r.li+1}. kiht (${esc(matName(r.L))}): hinnaga toodet ei leitud.</div>`).join("")}</div>`:""}
-  <div class="row"><button type="button" class="btn" id="pXlsx">Laadi alla Excel</button><button type="button" class="ghostbtn" id="pCsv">CSV</button><button type="button" class="ghostbtn" id="pCopy">Kopeeri tabel</button><button type="button" class="ghostbtn" id="pReq">Koosta hinnapäringud</button><span class="hint" id="pMsg"></span></div>
+  <div class="row"><button type="button" class="btn" id="pXlsx">Laadi alla Excel</button><button type="button" class="ghostbtn" id="pCsv">CSV</button><button type="button" class="ghostbtn" id="pCopy">Kopeeri tabel</button>${window.reqHTML?`<button type="button" class="ghostbtn" id="pReq">Koosta hinnapäringud</button>`:""}<span class="hint" id="pMsg"></span></div>
   <div id="pReqBox" hidden></div>
  </div>
  <div class="tbl"><table><caption class="pcap">Materjalid</caption><thead><tr><th>Materjal</th><th>Karjäär</th><th class="km">t</th><th class="km">m³</th><th class="km">€/t</th><th class="km">Summa €</th></tr></thead><tbody>
